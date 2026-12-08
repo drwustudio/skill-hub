@@ -1,0 +1,15 @@
+# 個人資料：你的 skill 清單、版本、使用與審查紀錄只留在本機
+skill-hub.config.json
+out/
+usage/*.jsonl
+data/
+.privacy-keywords.local
+*.local
+.env
+.env.*
+
+# 本機工作紀錄
+.claude/
+
+node_modules/
+.DS_Store
