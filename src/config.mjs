@@ -22,6 +22,14 @@ const DEFAULTS = {
   usage: {
     claudeCode: { enabled: true, dir: '~/.claude/projects' },
     codex: { enabled: true, dir: '~/.codex/sessions' },
+    antigravity: {
+      enabled: true,
+      dirs: [
+        '~/.gemini/antigravity/conversations',
+        '~/.gemini/antigravity-ide/conversations',
+        '~/.gemini/antigravity-acp/conversations',
+      ],
+    },
     imports: [],
   },
   categories: {},
@@ -64,6 +72,7 @@ export function loadConfig(configPath) {
     usage: {
       claudeCode: { ...DEFAULTS.usage.claudeCode, ...usage.claudeCode },
       codex: { ...DEFAULTS.usage.codex, ...usage.codex },
+      antigravity: { ...DEFAULTS.usage.antigravity, ...usage.antigravity },
       imports: (usage.imports || []).map((i) => ({ ...i, file: expandPath(i.file, base) })),
     },
     categories: raw.categories || DEFAULTS.categories,
@@ -77,6 +86,7 @@ export function loadConfig(configPath) {
   };
   cfg.usage.claudeCode.dir = expandPath(cfg.usage.claudeCode.dir, base);
   cfg.usage.codex.dir = expandPath(cfg.usage.codex.dir, base);
+  cfg.usage.antigravity.dirs = (cfg.usage.antigravity.dirs || []).map((d) => expandPath(d, base));
   if (!cfg.sources.length) throw new Error('設定檔的 sources 是空的，至少要指定一個 skill 正本 repo（可執行 skill-hub init 重新設定）');
   return cfg;
 }

@@ -6,6 +6,14 @@
   "usage": {
     "claudeCode": { "enabled": true, "dir": "~/.claude/projects" },
     "codex": { "enabled": true, "dir": "~/.codex/sessions" },
+    "antigravity": {
+      "enabled": true,
+      "dirs": [
+        "~/.gemini/antigravity/conversations",
+        "~/.gemini/antigravity-ide/conversations",
+        "~/.gemini/antigravity-acp/conversations"
+      ]
+    },
     "imports": [
       { "platform": "grok-bot", "file": "usage/grok-bot.jsonl" }
     ]

@@ -91,6 +91,7 @@ function setupInfo(cfg, events, reviews) {
     usage: [
       { platform: 'claude-code', enabled: cfg.usage.claudeCode.enabled, path: cfg.usage.claudeCode.dir, events: count('claude-code') },
       { platform: 'codex', enabled: cfg.usage.codex.enabled, path: cfg.usage.codex.dir, events: count('codex') },
+      { platform: 'antigravity', enabled: Boolean(cfg.usage.antigravity?.enabled), path: (cfg.usage.antigravity?.dirs || []).join('、'), events: count('antigravity') },
       ...cfg.usage.imports.map((i) => ({ platform: i.platform, enabled: true, path: i.file, events: count(i.platform), import: true })),
     ],
     categoriesMode: Object.keys(cfg.categories).length ? 'config' : 'auto',

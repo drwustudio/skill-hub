@@ -23,6 +23,7 @@ function candidateDirs() {
   const fixed = [
     ['Claude Code 使用中的 skills', path.join(home, '.claude', 'skills')],
     ['Codex 使用中的 skills', path.join(home, '.codex', 'skills')],
+    ['Antigravity 使用中的 skills', path.join(home, '.gemini', 'antigravity', 'skills')],
     ['Agent Skills 共用位置', path.join(home, '.agents', 'skills')],
   ];
   const parents = ['dev', 'code', 'projects', 'src', 'repos', 'Documents'].map((d) => path.join(home, d));
@@ -74,9 +75,17 @@ export function detectUsage() {
   };
   const claude = path.join(home, '.claude', 'projects');
   const codex = path.join(home, '.codex', 'sessions');
+  const antigravityDirs = [
+    path.join(home, '.gemini', 'antigravity', 'conversations'),
+    path.join(home, '.gemini', 'antigravity-ide', 'conversations'),
+    path.join(home, '.gemini', 'antigravity-acp', 'conversations'),
+  ];
+  const antigravityFound = antigravityDirs.filter((d) => fs.existsSync(d));
+  const antigravityFiles = antigravityFound.reduce((sum, d) => sum + countFiles(d, '.db'), 0);
   return {
     claudeCode: { dir: claude, found: fs.existsSync(claude), files: fs.existsSync(claude) ? countFiles(claude, '.jsonl') : 0 },
     codex: { dir: codex, found: fs.existsSync(codex), files: fs.existsSync(codex) ? countFiles(codex, '.jsonl') : 0 },
+    antigravity: { dirs: antigravityDirs, found: antigravityFound.length > 0, files: antigravityFiles },
   };
 }
 
@@ -87,7 +96,7 @@ export function suggestions(sources, usage) {
   if (!sources.length) tips.push('沒有找到任何含 SKILL.md 的資料夾。請手動輸入你放 skill 的資料夾路徑。');
   if (sources.length && !repos.length) tips.push('找到的 skill 資料夾都不是 git repo，版本紀錄會是空的。建議在正本資料夾執行 git init，並放上 GitHub（private 即可）。');
   if (repos.length && sources.length > repos.length) tips.push('有些位置是平台使用中的複本（例如 Codex 的鏡像）。只選「正本」那一個就好，避免同一個 skill 重複出現。');
-  if (!usage.claudeCode.found && !usage.codex.found) tips.push('沒有找到 Claude Code 或 Codex 的本機紀錄，近期使用會是空的；雲端平台可以用匯入檔（見 README）。');
+  if (!usage.claudeCode.found && !usage.codex.found && !usage.antigravity?.found) tips.push('沒有找到 Claude Code、Codex 或 Antigravity 的本機紀錄，近期使用會是空的；雲端平台可以用匯入檔（見 README）。');
   return tips;
 }
 
@@ -104,6 +113,14 @@ export function buildConfig({ sources, usage, imports = [] }) {
     usage: {
       claudeCode: { enabled: usage.claudeCode, dir: '~/.claude/projects' },
       codex: { enabled: usage.codex, dir: '~/.codex/sessions' },
+      antigravity: {
+        enabled: Boolean(usage.antigravity),
+        dirs: [
+          '~/.gemini/antigravity/conversations',
+          '~/.gemini/antigravity-ide/conversations',
+          '~/.gemini/antigravity-acp/conversations',
+        ],
+      },
       imports,
     },
     categories: {},

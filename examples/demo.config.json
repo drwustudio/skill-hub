@@ -6,6 +6,7 @@
   "usage": {
     "claudeCode": { "enabled": false },
     "codex": { "enabled": false },
+    "antigravity": { "enabled": false },
     "imports": [
       { "platform": "import", "file": "demo-usage.jsonl" }
     ]

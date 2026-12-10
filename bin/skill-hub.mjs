@@ -117,15 +117,18 @@ const commands = {
       if (!usage.claudeCode.found) console.log('  Claude Code：沒有找到紀錄，先不統計');
       const codex = usage.codex.found && yes(await ask(rl, `  Codex：找到 ${usage.codex.files} 份 session 紀錄，要統計嗎？(Y/n) `, 'y'));
       if (!usage.codex.found) console.log('  Codex：沒有找到紀錄，先不統計');
+      const antigravity = usage.antigravity.found && yes(await ask(rl, `  Antigravity：找到 ${usage.antigravity.files} 份對話紀錄，要統計嗎？(Y/n) `, 'y'));
+      if (!usage.antigravity.found) console.log('  Antigravity：沒有找到紀錄，先不統計');
       if (!rl) {
         if (usage.claudeCode.found) console.log(`  Claude Code：${claude ? '統計' : '不統計'}（${usage.claudeCode.files} 份對話紀錄）`);
         if (usage.codex.found) console.log(`  Codex：${codex ? '統計' : '不統計'}（${usage.codex.files} 份 session 紀錄）`);
+        if (usage.antigravity.found) console.log(`  Antigravity：${antigravity ? '統計' : '不統計'}（${usage.antigravity.files} 份對話紀錄）`);
       }
       const imports = [];
       const other = await ask(rl, '  其他平台（例如 Grok Bot）要用匯入檔記錄嗎？輸入平台名稱，或直接 Enter 跳過：', '');
       if (other) imports.push({ platform: other.toLowerCase().replace(/\s+/g, '-'), file: `usage/${other.toLowerCase().replace(/\s+/g, '-')}.jsonl` });
 
-      const config = buildConfig({ sources: picked, usage: { claudeCode: claude, codex }, imports });
+      const config = buildConfig({ sources: picked, usage: { claudeCode: claude, codex, antigravity }, imports });
       fs.writeFileSync(target, `${JSON.stringify(config, null, 2)}\n`);
       console.log(`\n③ 已建立 ${target}`);
       console.log(path.dirname(target) === ROOT
